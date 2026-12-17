@@ -966,7 +966,11 @@ shareInput?.addEventListener('input', () => {
 });
 amountInput?.addEventListener('input', handleShareAmountInput);
 amountInput?.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' || event.repeat || prizeBtn.dataset.value !== '10') return;
+  if (
+    event.key !== 'Enter' ||
+    event.repeat ||
+    !['9', '10'].includes(prizeBtn.dataset.value)
+  ) return;
 
   event.preventDefault();
   requestDraw(event);
